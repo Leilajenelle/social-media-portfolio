@@ -1,0 +1,123 @@
+---
+// The moving pictures on the Work With Me cards, drawn in the site's own colors.
+// The bottom of each stays plain, because the card's text box overlaps it.
+interface Props { name: string }
+const { name } = Astro.props;
+const days = Array.from({ length: 15 }, (_, i) => ({ x: 88 + (i % 5) * 30, y: 82 + Math.floor(i / 5) * 32 }));
+const planned = [1, 4, 7, 8, 11, 13];
+const dark = name === 'graphics' || name === 'accounts';
+---
+
+<svg class="art block aspect-[4/3] w-full" viewBox="0 0 320 240" aria-hidden="true">
+	<defs>
+		<linearGradient id={`sky-${name}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3c48f" /><stop offset="1" stop-color="#cf7b52" /></linearGradient>
+		<path id={`heart-${name}`} d="M0 8C-13-1-9-10-4.500-10-2-10-.5-8.500 0-7 .5-8.500 2-10 4.500-10 9-10 13-1 0 8Z" />
+		<clipPath id={`clip-${name}`}>
+			{name === 'graphics' && <rect x="78" y="28" width="128" height="104" rx="8" />}
+			{name === 'videos' && <rect x="86" y="20" width="148" height="92" rx="10" />}
+			{name === 'accounts' && <rect x="118" y="24" width="84" height="164" rx="8" />}
+		</clipPath>
+	</defs>
+	<rect width="320" height="240" fill={dark ? 'var(--color-main)' : '#e6d3b8'} />
+
+	{name === 'planning' && (
+		<g>
+			<rect x="72" y="28" width="176" height="164" rx="14" fill="#fffaf1" />
+			<path d="M72 64V42a14 14 0 0 1 14-14h148a14 14 0 0 1 14 14v22Z" fill="var(--color-button)" />
+			<path d="M112 18v20M208 18v20" stroke="var(--color-accent)" stroke-width="8" stroke-linecap="round" />
+			{days.map((d) => <rect x={d.x} y={d.y} width="24" height="24" rx="6" fill="#efe1cb" />)}
+			{planned.map((n, i) => (
+				<g class="a-pop" style={`animation-delay:${i * 0.4}s`}>
+					<rect x={days[n].x} y={days[n].y} width="24" height="24" rx="6" fill={i % 2 ? 'var(--color-button)' : 'var(--color-accent)'} />
+					<path d={`M${days[n].x + 6} ${days[n].y + 12.5}l4.500 4.500 8-9`} fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+				</g>
+			))}
+		</g>
+	)}
+
+	{name === 'graphics' && (
+		<g>
+			<rect x="66" y="16" width="152" height="176" rx="12" fill="#fffaf1" />
+			<g clip-path="url(#clip-graphics)">
+				<rect x="78" y="28" width="128" height="104" fill="url(#sky-graphics)" />
+				<g class="a-rise"><circle cx="172" cy="58" r="14" fill="#fff3d6" /></g>
+				<path d="M68 140 112 82l26 30 20-20 58 48Z" fill="#7a4630" />
+			</g>
+			<rect x="78" y="28" width="128" height="104" rx="2" fill="none" stroke="var(--color-accent)" stroke-width="2.500" stroke-dasharray="6 5" />
+			{[[78, 28], [206, 28], [78, 132], [206, 132]].map(([x, y]) => <circle cx={x} cy={y} r="5" fill="#fff" stroke="var(--color-button)" stroke-width="2.500" />)}
+			<rect x="78" y="146" width="112" height="9" rx="4.500" fill="var(--color-button)" class="a-type" />
+			<rect x="78" y="162" width="128" height="6" rx="3" fill="#cdb79c" class="a-type" style="animation-delay:.5s" />
+			<rect x="78" y="174" width="84" height="6" rx="3" fill="#cdb79c" class="a-type" style="animation-delay:1s" />
+			{['#cf7b52', '#f3c48f', '#fffaf1', '#7a4630'].map((c, i) => <circle cx="246" cy={42 + i * 32} r="11" fill={c} stroke="#fff" stroke-width="2.500" class="a-beat" style={`animation-delay:${i * 0.5}s`} />)}
+			<g class="a-cursor"><path d="M0 0v24l6.500-6 4.500 10 5-2.200-4.500-9.800h9Z" transform="translate(206 132)" fill="#fff" stroke="#23130b" stroke-width="2" stroke-linejoin="round" /></g>
+		</g>
+	)}
+
+	{name === 'videos' && (
+		<g>
+			<g clip-path="url(#clip-videos)">
+				<rect x="86" y="20" width="148" height="92" fill="url(#sky-videos)" />
+				<g class="a-pan"><path d="M40 122 104 58l34 36 28-26 40 32 30-22 60 44Z" fill="#7a4630" /></g>
+			</g>
+			<circle cx="160" cy="66" r="21" fill="#fffaf1" class="a-beat" />
+			<path d="M154 55.500v21l17-10.500Z" fill="var(--color-button)" />
+			<rect x="44" y="124" width="232" height="70" rx="12" fill="var(--color-main)" />
+			<rect x="56" y="134" width="70" height="22" rx="5" fill="#cf7b52" />
+			<rect x="130" y="134" width="48" height="22" rx="5" fill="#f3c48f" />
+			<rect x="182" y="134" width="82" height="22" rx="5" fill="var(--color-accent)" />
+			{Array.from({ length: 26 }, (_, i) => <rect x={57 + i * 8} y={173 - [4, 9, 6, 11, 7, 3][i % 6]} width="4" height={[4, 9, 6, 11, 7, 3][i % 6] * 2} rx="2" fill="#e6d3b8" />)}
+			<g class="a-play"><path d="M60 128v62" stroke="#fff" stroke-width="3" stroke-linecap="round" /><path d="M53 124h14v7l-7 6-7-6Z" fill="#fff" /></g>
+		</g>
+	)}
+
+	{name === 'accounts' && (
+		<g>
+			<rect x="110" y="12" width="100" height="184" rx="16" fill="#fffaf1" />
+			<g clip-path="url(#clip-accounts)">
+				<rect x="118" y="24" width="84" height="164" fill="#efe1cb" />
+				<g class="a-feed">
+					{[0, 1, 2, 3].map((i) => (
+						<g transform={`translate(0 ${i * 96})`}>
+							<rect x="123" y="30" width="74" height="88" rx="8" fill="#fff" />
+							<circle cx="133" cy="40" r="5" fill="var(--color-accent)" />
+							<rect x="142" y="37.500" width="32" height="5" rx="2.500" fill="var(--color-button)" />
+							<rect x="128" y="50" width="64" height="46" rx="4" fill={i % 2 ? '#7a4630' : '#cf7b52'} />
+							{i % 2 ? <path d="M154 63v20l16-10Z" fill="#fff" /> : <path d="M128 96v-8l18-18 14 14 10-9 22 20v1Z" fill="#7a4630" />}
+							<use href="#heart-accounts" transform="translate(135 107) scale(.55)" fill="#d9483b" />
+							<rect x="144" y="104" width="30" height="5" rx="2.500" fill="#cdb79c" />
+						</g>
+					))}
+				</g>
+			</g>
+			<g class="a-beat"><circle cx="62" cy="84" r="25" fill="#1877f2" /><path d="M66 109V88h7.500l1.100-8.500H66v-5.400c0-2.500.7-4.100 4.200-4.100h4.500v-7.600c-.8-.1-3.400-.4-6.500-.4-6.500 0-10.900 4-10.900 11.200v6.300H50V88h7.300v21Z" fill="#fff" /></g>
+			<g class="a-beat" style="animation-delay:.8s"><rect x="234" y="60" width="48" height="48" rx="13" fill="#000" /><path d="M260 70v20a7 7 0 1 1-7-7M260 70c.7 5.500 4.500 9 10 9.500" fill="none" stroke="#fff" stroke-width="5" /></g>
+			<g transform="translate(92 158)"><use href="#heart-accounts" class="a-float" fill="#e8705f" /></g>
+			<g transform="translate(228 162)"><use href="#heart-accounts" class="a-float" style="animation-delay:-1.700s" fill="#e8705f" /></g>
+		</g>
+	)}
+</svg>
+
+<style>
+	/* With "reduce motion" turned on, the finished pictures show without moving. */
+	@media (prefers-reduced-motion: no-preference) {
+		.a-pop, .a-beat, .a-type, .a-float { transform-box: fill-box; transform-origin: center; }
+		.a-pop { animation: a-pop 6s ease-out infinite backwards; }
+		.a-beat { animation: a-beat 2.4s ease-in-out infinite; }
+		.a-type { transform-origin: left; animation: a-type 6s ease-out infinite backwards; }
+		.a-rise { animation: a-rise 6s ease-in-out infinite; }
+		.a-cursor { animation: a-cursor 6s ease-in-out infinite; }
+		.a-pan { animation: a-pan 6s ease-in-out infinite alternate; }
+		.a-play { animation: a-play 6s linear infinite; }
+		.a-feed { animation: a-feed 8s ease-in-out infinite; }
+		.a-float { animation: a-float 3.4s ease-out infinite; }
+	}
+	@keyframes a-pop { 0% { opacity: 0; transform: scale(0.3); } 6% { opacity: 1; transform: scale(1.15); } 10%, 58% { opacity: 1; transform: scale(1); } 64%, 100% { opacity: 0; transform: scale(0.8); } }
+	@keyframes a-beat { 0%, 60%, 100% { transform: scale(1); } 30% { transform: scale(1.1); } }
+	@keyframes a-type { 0% { transform: scaleX(0); } 20%, 75% { transform: scaleX(1); } 82%, 100% { transform: scaleX(0); } }
+	@keyframes a-rise { 0%, 100% { transform: translateY(26px); } 50% { transform: none; } }
+	@keyframes a-cursor { 0%, 100% { transform: none; } 35% { transform: translate(-70px, 14px); } 70% { transform: translate(34px, -50px); } }
+	@keyframes a-pan { from { transform: translateX(-14px); } to { transform: translateX(22px); } }
+	@keyframes a-play { from { transform: none; } to { transform: translateX(200px); } }
+	@keyframes a-feed { 0%, 20% { transform: none; } 30%, 60% { transform: translateY(-96px); } 70%, 95% { transform: translateY(-192px); } 95.01%, 100% { transform: none; } }
+	@keyframes a-float { 0% { opacity: 0; transform: translateY(0) scale(0.6); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-90px) scale(1.2); } }
+</style>

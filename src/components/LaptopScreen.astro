@@ -1,0 +1,138 @@
+---
+// The moving social media screen on the laptop in the About Me photo (src/assets/about.jpg).
+// It's drawn in the photo's own size (960 x 1280), so it only fits that photo: if you change the photo, remove
+// <LaptopScreen /> from About.astro. about-hand.png is the hand from the same photo, kept in front of the screen.
+import hand from '../assets/about-hand.png';
+const bars = [16, 24, 20, 32, 42];
+---
+
+<svg class="laptop pointer-events-none absolute inset-0 size-full" viewBox="0 0 960 1280" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+	<defs>
+		<clipPath id="lap-screen"><path d="M10.6 669.3 342.9 661.8 346.8 865.8 9 880.8Z" /></clipPath>
+		<clipPath id="lap-post"><rect x="24" y="66" width="112" height="84" rx="6" /></clipPath>
+		<linearGradient id="lap-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb36b" /><stop offset="1" stop-color="#ef6f8e" /></linearGradient>
+		<path id="lap-heart" d="M0 8C-13-1-9-10-4.5-10-2-10-.5-8.500 0-7 .5-8.500 2-10 4.500-10 9-10 13-1 0 8Z" />
+	</defs>
+	<g clip-path="url(#lap-screen)">
+		<g transform="matrix(.977 -.0335 .007 .988 11.1 671.2)">
+			<rect x="-12" y="-12" width="370" height="240" fill="#efe9e6" />
+
+			<!-- Top bar: Facebook and TikTok -->
+			<rect x="-12" y="-12" width="370" height="42" fill="#fff" />
+			<circle cx="26" cy="14" r="10.500" fill="#1877f2" />
+			<path d="M27.600 24.400v-8.700h3l.5-3.600h-3.500V9.900c0-1.100.4-1.700 1.800-1.700h1.800V5c-.5-.1-1.500-.2-2.600-.2-2.700 0-4.500 1.600-4.500 4.600v2.700h-3v3.600h3v8.700Z" fill="#fff" />
+			<rect x="43" y="3.500" width="21" height="21" rx="5.500" fill="#111" />
+			<path d="M55 7.500v9.300a3 3 0 1 1-3-3M55 7.500c.3 2.500 2 4 4.300 4.200" fill="none" stroke="#fff" stroke-width="2.300" />
+			<text x="74" y="19" font-size="13.500" font-weight="700" fill="#33231b">Social Media</text>
+			<rect x="272" y="4" width="54" height="20" rx="10" fill="#5c3a26" />
+			<text x="299" y="18" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">Post</text>
+
+			<!-- A post -->
+			<rect x="14" y="38" width="132" height="160" rx="10" fill="#fff" />
+			<circle cx="32" cy="52" r="8" fill="#c08a5b" />
+			<rect x="45" y="46" width="52" height="5" rx="2.500" fill="#5b4a41" />
+			<rect x="45" y="54" width="32" height="4" rx="2" fill="#cfc4bd" />
+			<g clip-path="url(#lap-post)">
+				<rect x="24" y="66" width="112" height="84" fill="url(#lap-sky)" />
+				<circle cx="106" cy="92" r="11" fill="#fff3d6" />
+				<path d="M14 154 52 108l22 25 17-17 53 40Z" fill="#7a3b5e" />
+			</g>
+			<g transform="translate(35 166)" fill="#e8364f"><use href="#lap-heart" class="lap-beat" /></g>
+			<path d="M54 158h15a4 4 0 0 1 4 4v5a4 4 0 0 1-4 4h-8l-5 4v-4h-2a4 4 0 0 1-4-4v-5a4 4 0 0 1 4-4Z" fill="#1877f2" />
+			<rect x="24" y="183" width="96" height="5" rx="2.500" fill="#cfc4bd" />
+
+			<!-- Hearts floating up from the post -->
+			<g fill="#e8364f" stroke="#fff" stroke-width="1.500">
+				<g transform="translate(112 146)"><use href="#lap-heart" class="lap-float" /></g>
+				<g transform="translate(126 150) scale(.75)"><use href="#lap-heart" class="lap-float" style="animation-delay:-1.300s" /></g>
+				<g transform="translate(98 150) scale(.65)"><use href="#lap-heart" class="lap-float" style="animation-delay:-2.600s" /></g>
+			</g>
+
+			<!-- Growth chart -->
+			<rect x="156" y="38" width="172" height="74" rx="10" fill="#fff" />
+			{bars.map((h, i) => <rect x={170 + i * 30} y={102 - h} width="18" height={h} rx="3" fill={i === 4 ? '#c0673a' : '#e3c3a5'} class="lap-bar" style={`animation-delay:${i * 0.15}s`} />)}
+			<path d="M170 78 209 68 239 71 269 58 306 47" pathLength="1" class="lap-line" fill="none" stroke="#5c3a26" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round" />
+
+			<!-- Notifications: a like, then a comment -->
+			<g class="lap-pop">
+				<rect x="156" y="120" width="98" height="34" rx="10" fill="#fff" />
+				<circle cx="174" cy="137" r="10" fill="#e8364f" />
+				<g transform="translate(174 138) scale(.6)" fill="#fff"><use href="#lap-heart" /></g>
+				<rect x="191" y="129" width="50" height="5" rx="2.500" fill="#5b4a41" />
+				<rect x="191" y="139" width="34" height="4" rx="2" fill="#cfc4bd" />
+			</g>
+			<g class="lap-pop" style="animation-delay:.7s">
+				<rect x="156" y="162" width="98" height="34" rx="10" fill="#fff" />
+				<circle cx="174" cy="179" r="10" fill="#1877f2" />
+				<path d="M169 175h10v7h-5l-3 3v-3h-2Z" fill="#fff" />
+				<rect x="191" y="171" width="44" height="5" rx="2.500" fill="#5b4a41" />
+				<rect x="191" y="181" width="52" height="4" rx="2" fill="#cfc4bd" />
+			</g>
+		</g>
+	</g>
+	<image href={hand.src} x="240" y="755" width="115" height="135" />
+</svg>
+
+<style>
+	/* Without motion (or with "reduce motion" turned on), the finished screen shows. */
+	.lap-float {
+		opacity: 0;
+	}
+	.lap-line {
+		stroke-dasharray: 1;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.lap-beat,
+		.lap-bar,
+		.lap-pop,
+		.lap-float {
+			transform-box: fill-box;
+			transform-origin: center;
+		}
+		.lap-beat {
+			animation: lap-beat 1.3s ease-in-out infinite;
+		}
+		.lap-float {
+			animation: lap-float 3.9s ease-out infinite;
+		}
+		.lap-bar {
+			transform-origin: bottom;
+			animation: lap-bar 6s ease-out infinite backwards;
+		}
+		.lap-line {
+			animation: lap-line 6s ease-in-out infinite;
+		}
+		.lap-pop {
+			animation: lap-pop 6s ease-out infinite backwards;
+		}
+	}
+
+	@keyframes lap-beat {
+		0%, 60%, 100% { transform: scale(1); }
+		30% { transform: scale(1.3); }
+	}
+	@keyframes lap-float {
+		0% { opacity: 0; transform: translateY(0) scale(0.6); }
+		15% { opacity: 1; }
+		70% { opacity: 1; }
+		100% { opacity: 0; transform: translateY(-95px) scale(1.15); }
+	}
+	@keyframes lap-bar {
+		0% { transform: scaleY(0.1); }
+		18%, 92% { transform: scaleY(1); }
+		100% { transform: scaleY(0.1); }
+	}
+	@keyframes lap-line {
+		0%, 12% { stroke-dashoffset: 1; opacity: 0; }
+		14% { opacity: 1; }
+		38%, 92% { stroke-dashoffset: 0; opacity: 1; }
+		100% { stroke-dashoffset: 0; opacity: 0; }
+	}
+	@keyframes lap-pop {
+		0%, 22% { opacity: 0; transform: scale(0.7); }
+		28% { opacity: 1; transform: scale(1.06); }
+		32%, 92% { opacity: 1; transform: scale(1); }
+		100% { opacity: 0; transform: scale(1); }
+	}
+</style>

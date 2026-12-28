@@ -1,0 +1,38 @@
+---
+import Picture from './Picture.astro';
+import PillBar from './PillBar.astro';
+import { site, mainAction, stats } from '../data/site';
+
+const [first, ...rest] = site.name.split(' ');
+// On small screens, lines break between sentences instead of in the middle of one.
+const sentences = (text: string) => text.split(/(?<=\.) /);
+---
+
+<section class="hero">
+	<div class="wrap grid items-center gap-10 pt-10 md:grid-cols-[1.1fr_1fr]">
+		<div>
+			<p class="rise text-[2.4rem] leading-none sm:text-5xl lg:text-6xl"><span class="hero-title">Hi, I am</span></p>
+			<h1 class="rise mt-1 text-[4.2rem] leading-[0.92] sm:text-[5.6rem] lg:text-[7rem]" style="--i:1"><span class="hero-title">{first}<br />{rest.join(' ')}</span></h1>
+			<p class="rise mt-6 max-w-lg text-xl leading-snug font-semibold text-balance sm:text-2xl" style="--i:2">{sentences(site.tagline).map((s) => <><span class="inline-block">{s}</span>{' '}</>)}</p>
+			<p class="rise mt-2 max-w-lg text-base leading-snug text-small sm:text-lg" style="--i:2">{sentences(site.subline).map((s) => <><span class="inline-block">{s}</span>{' '}</>)}</p>
+			<div class="rise mt-7 flex flex-wrap gap-4" style="--i:3">
+				<a href={mainAction.href} class="pill min-h-12 px-6">{mainAction.label}</a>
+				<a href="#projects" class="pill min-h-12 px-6">See My Projects</a>
+			</div>
+		</div>
+		<!-- Cut-out photo in a border, with the head rising above the top edge.
+		     Works best with a picture that has a transparent background. -->
+		<!-- The outer box shrinks and tilts on scroll. The inner one pops in on load. -->
+		<div class="leave mx-auto w-full max-w-80 md:max-w-[27rem]">
+			<div class="rise relative aspect-[1/1.09]" style="--i:2">
+				<div aria-hidden="true" class="absolute inset-x-0 top-[12%] bottom-0 rounded-[2rem] border-4 border-accent bg-page p-2.5 shadow-soft">
+					<div class="size-full rounded-[1.25rem] bg-linear-to-b from-card to-accent/60"></div>
+				</div>
+				<div class="absolute inset-x-3.5 top-0 bottom-3.5 overflow-hidden rounded-b-[1.25rem]">
+					<Picture name="profile" sample="portrait" alt={`Portrait of ${site.name}`} sizes="(min-width: 768px) 500px, 370px" eager class="absolute bottom-0 left-1/2 h-full w-[124%] max-w-none -translate-x-1/2 object-contain object-bottom" tagClass="right-3 bottom-3" />
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="wrap mt-10"><PillBar items={stats} wipe /></div>
+</section>

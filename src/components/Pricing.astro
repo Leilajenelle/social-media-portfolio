@@ -1,0 +1,45 @@
+---
+import ServiceArt from './ServiceArt.astro';
+import { services, packages, priceNote } from '../data/site';
+
+const quote = 'Ask for a quote';
+// Every price is a link down to the contact form.
+const priceLink = 'cursor-pointer underline decoration-2 underline-offset-4 transition-colors hover:text-button';
+---
+
+<section id="pricing" class="wrap py-16 sm:py-24">
+	<div class="reveal text-center">
+		<h2 class="section-title">Work With Me</h2>
+		<p class="mx-auto mt-3 max-w-xl text-lg font-medium">Choose one service, or let me handle your social media from planning to posting.</p>
+	</div>
+
+	<ul class="mt-10 grid gap-5 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4">
+		{services.map((s) => (
+			<li class="lift flex flex-col">
+				<div class="relative overflow-hidden rounded-t-3xl"><ServiceArt name={s.art} /></div>
+				<div class="relative -mt-6 flex flex-1 flex-col rounded-3xl card p-5">
+					<h3 class="text-xl">{s.title}</h3>
+					<p class="mt-2">{s.text}</p>
+					{s.from && <p class="mt-auto font-semibold">From {s.from}</p>}
+				</div>
+			</li>
+		))}
+	</ul>
+
+	<h3 class="reveal mt-16 text-center text-2xl uppercase sm:text-3xl">Packages</h3>
+	<div class="mt-8 mx-auto grid max-w-4xl items-stretch gap-5 md:grid-cols-2">
+		{packages.map((p) => (
+			<div class="lift relative flex flex-col rounded-3xl border-2 border-accent bg-card p-6">
+				{'recommended' in p && p.recommended && <span class="absolute -top-3.5 right-6 rounded-full bg-button px-3 py-1 text-xs font-semibold tracking-wide text-button-text uppercase shadow-soft">Recommended</span>}
+				<h4 class="text-xl">{p.name}</h4>
+				<p class="mt-1 text-lg font-semibold"><a href="#contact-form" class={priceLink}>{p.price || quote}</a></p>
+				{'withApps' in p && p.withApps && <p class="mt-1 font-medium">{p.withApps}</p>}
+				{'note' in p && p.note && <p class="mt-1 text-sm text-small italic">{p.note}</p>}
+				{p.for && <p class="mt-1 text-small">{p.for}</p>}
+				<ul class="mt-4 mb-6 list-disc space-y-1.5 pl-5">{p.includes.map((x) => <li>{x}</li>)}</ul>
+				<a href="#contact-form" class="pill mt-auto w-full" aria-label={`${p.button}: ${p.name}`}>{p.button}</a>
+			</div>
+		))}
+	</div>
+	{priceNote && <p class="reveal mt-8 text-center text-sm text-small">{priceNote}</p>}
+</section>

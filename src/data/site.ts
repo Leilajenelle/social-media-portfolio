@@ -159,10 +159,6 @@ export const services = [
 // "note" is the small slanted line under the price, "for" the short line after it, "button" the words on the card's button. A package with recommended: true gets the "Recommended" label.
 export const packages = [
   {
-    name: 'Project-Based', price: '', note: 'Price may vary depending on the project.', for: 'For one campaign, event or batch of posts.', button: 'Start a project',
-    includes: ['A plan for your posts', 'Graphics and captions', 'Short videos or reels', 'Files ready to post'],
-  },
-  {
     name: 'Full-Time', price: '', for: '40 hours a week, for a dedicated social media manager.', button: 'Check availability', recommended: true,
     includes: ['A monthly content calendar', 'Graphics, captions, videos and reels', 'Facebook and TikTok posting', 'Meta Ads setup and checks', 'A weekly progress update'],
   },
